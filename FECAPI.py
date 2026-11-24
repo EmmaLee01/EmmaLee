@@ -113,7 +113,7 @@ BASE = "https://api.open.fec.gov/v1/schedules/schedule_a/"
 PER_PAGE = 100
 params = {
     "api_key": "2O37DmX4vMDeaBbxDsMtJCiMW8OSZRX7JabOu4Uk",
-    "contributor_name": "Frick, Joseph",
+    "contributor_name": "Raghuveer, Kura",
 #    "contributor_occupation": "Cardio",
 #    "contributor_employer": "indiana",
 
@@ -122,9 +122,9 @@ params = {
 #    "min_date": "2021-01-03",
 #   "max_date": "2023-01-03",
 #116th
-#    "two_year_transaction_period": 2020,
-#    "min_date": "2019-01-03",
-#    "max_date": "2021-01-03",
+    "two_year_transaction_period": 2020,
+    "min_date": "2019-01-03",
+    "max_date": "2021-01-03",
 #112th
 #    "two_year_transaction_period": 2012,
 #    "min_date": "2011-01-03",
@@ -134,9 +134,9 @@ params = {
 #    "min_date": "2009-01-03",
 #    "max_date": "2011-01-03",
 #110th
-    "two_year_transaction_period": 2008,
-    "min_date": "2007-01-03",
-    "max_date": "2019-01-03",
+#    "two_year_transaction_period": 2008,
+#    "min_date": "2007-01-03",
+#    "max_date": "2019-01-03",
 
     "is_individual": "true",
     "sort": "-contribution_receipt_date",
@@ -192,7 +192,7 @@ while True:
 
 df = pd.DataFrame(rows)
 print(df.to_string(index=False))
-
+df.loc[~df['job'].str.contains("CAPITAL", na=False)]
 
 duplicate_date_rows = df[df.duplicated(subset=['date'], keep=False)]
 others = df.sort_values(by='party')
@@ -219,5 +219,18 @@ print(df[df["memo"].isna()].groupby("party_full", dropna=False)["amount"].sum())
 
 df[['recipient', 'party']]
 
-df.to_csv('DWDWDW.csv', index=False)
 
+
+
+
+
+
+a = 3
+b = 2.3
+c = a+b
+type(c)
+
+for i in range(3):
+    pass
+else: 
+    print("done")
