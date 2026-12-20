@@ -108,23 +108,32 @@ for c in results:
 import os
 import requests
 import pandas as pd
+ 
 
 BASE = "https://api.open.fec.gov/v1/schedules/schedule_a/"
 PER_PAGE = 100
 params = {
     "api_key": "2O37DmX4vMDeaBbxDsMtJCiMW8OSZRX7JabOu4Uk",
-    "contributor_name": "Raghuveer, Kura",
-#    "contributor_occupation": "Cardio",
-#    "contributor_employer": "indiana",
-
+    "contributor_name": "Garber, Adam",
+#    "contributor_state": "NY",
+    "contributor_occupation": "President",
+#    "contributor_employer": "Morgan",
+# 119th
+#    "two_year_transaction_period": 2026,
+#    "min_date": "2025-01-03",
+#  "max_date": "2027-01-03",
+# 118th
+    "two_year_transaction_period": 2024,
+    "min_date": "2023-01-03",
+  "max_date": "2025-01-03",
 # 117th
 #    "two_year_transaction_period": 2022,
 #    "min_date": "2021-01-03",
 #   "max_date": "2023-01-03",
 #116th
-    "two_year_transaction_period": 2020,
-    "min_date": "2019-01-03",
-    "max_date": "2021-01-03",
+#    "two_year_transaction_period": 2020,
+#    "min_date": "2019-01-03",
+#    "max_date": "2021-01-03",
 #112th
 #    "two_year_transaction_period": 2012,
 #    "min_date": "2011-01-03",
@@ -188,10 +197,12 @@ while True:
 
 
 
-
-
 df = pd.DataFrame(rows)
 print(df.to_string(index=False))
+len(df)  
+
+
+
 df.loc[~df['job'].str.contains("CAPITAL", na=False)]
 
 duplicate_date_rows = df[df.duplicated(subset=['date'], keep=False)]
@@ -220,17 +231,15 @@ print(df[df["memo"].isna()].groupby("party_full", dropna=False)["amount"].sum())
 df[['recipient', 'party']]
 
 
+#final = df.copy(deep=True)
+final = pd.concat([final, df], ignore_index=True)
+
+
+print(final)
 
 
 
 
 
-a = 3
-b = 2.3
-c = a+b
-type(c)
 
-for i in range(3):
-    pass
-else: 
-    print("done")
+
